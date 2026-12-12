@@ -334,7 +334,10 @@ async function relay(
     keep.abort();
   };
   const background: Array<Promise<unknown>> = [];
-  const baseHeaders: HeadersInit = { accept: "*/*" };
+  const baseHeaders: HeadersInit = {
+  accept: "*/*",
+  "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+};
   const get = (range: string | undefined, signal: AbortSignal) =>
     fetch(url, { headers: range ? { ...baseHeaders, range } : baseHeaders, signal });
 
